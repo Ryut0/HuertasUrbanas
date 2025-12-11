@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /HuertasUrbanas/public/
+
+# No redirigir si el archivo o carpeta existe
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirigir todas las solicitudes a index.php
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
